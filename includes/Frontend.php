@@ -12,8 +12,10 @@ use HfH\Catalog\Repository\Sites;
 class Frontend
 {
     const DEFAULT_URL_BASE = 'catalogs';
+    const LEGACY_URL_BASE = 'catalog';
     const OPTION_URL_BASE = 'hfh_catalog_url_base';
     const QUERY_VAR_SLUG = 'hfh_catalog_slug';
+    const QUERY_VAR_LEGACY_SLUG = 'hfh_catalog_legacy_slug';
     const QUERY_VAR_INDEX = 'hfh_catalog_index';
     const INDEX_ENABLED = false;
     const FILTER_PREFIX = 'hfhcat_';
@@ -42,9 +44,11 @@ class Frontend
     {
         add_action('init', [$this, 'add_rewrite_rules']);
         add_action('parse_query', [$this, 'parse_query']);
+        add_action('template_redirect', [$this, 'redirect_legacy_url'], 0);
         add_action('wp_head', [$this, 'render_canonical']);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_assets']);
         add_filter('query_vars', [$this, 'add_query_vars']);
+        add_filter('rewrite_rules_array', [$this, 'prepend_legacy_rewrite_rule']);
         add_filter('pre_handle_404', [$this, 'pre_handle_404'], 10, 2);
         add_filter('template_include', [$this, 'template_include']);
         add_filter('document_title_parts', [$this, 'document_title_parts']);
@@ -122,7 +126,7 @@ class Frontend
 
     public function add_query_vars(array $public_query_vars): array
     {
-        $vars = [...$public_query_vars, self::QUERY_VAR_SLUG];
+        $vars = [...$public_query_vars, self::QUERY_VAR_SLUG, self::QUERY_VAR_LEGACY_SLUG];
 
         if (self::INDEX_ENABLED) {
             $vars[] = self::QUERY_VAR_INDEX;
@@ -156,6 +160,40 @@ class Frontend
             status_header(404);
             nocache_headers();
         }
+    }
+
+    /**
+     * Old /catalog/{slug}/ links go to the catalog under the current URL base.
+     */
+    public function redirect_legacy_url(): void
+    {
+        $slug = sanitize_title((string) get_query_var(self::QUERY_VAR_LEGACY_SLUG));
+        if ($slug === '') {
+            return;
+        }
+
+        $url = $this->catalog_url($slug);
+        $query_string = (string) ($_SERVER['QUERY_STRING'] ?? '');
+        if ($query_string !== '') {
+            $url .= '?' . $query_string;
+        }
+
+        wp_safe_redirect($url, 301);
+        exit;
+    }
+
+    /**
+     * Ahead of every other rule, so it wins over Pressbooks' own /catalog/{user} rule.
+     */
+    public function prepend_legacy_rewrite_rule(array $rules): array
+    {
+        if (!is_main_site() || $this->url_base() === self::LEGACY_URL_BASE) {
+            return $rules;
+        }
+
+        $pattern = '^' . preg_quote(self::LEGACY_URL_BASE, '#') . '/([^/]+)/?$';
+
+        return [$pattern => 'index.php?' . self::QUERY_VAR_LEGACY_SLUG . '=$matches[1]'] + $rules;
     }
 
     public function pre_handle_404(bool $preempt, \WP_Query $query): bool
