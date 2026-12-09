@@ -6,6 +6,8 @@ A network plugin for Pressbooks that lets super admins publish filterable catalo
 
 Catalogs are available at `/catalogs/{catalog-slug}/`. The URL base `catalogs` can be changed under **Network Admin → Catalogs → Settings**.
 
+Old links to `/catalog/{anything}/` redirect to the **Main catalog** set on the same page. Without a main catalog, they show “Page not found”. After updating the plugin, flush the rewrite rules once (`wp rewrite flush --url=…` or `/wp-admin/options-permalink.php`).
+
 ## How catalogs are organised
 
 A catalog contains books, filters and an optional description. Each filter (e.g. _Subject_) has filter options (e.g. _Mathematics_, _History_), which are assigned to the books in the catalog.

@@ -3,6 +3,7 @@
 namespace HfH\Catalog\Admin\Page;
 
 use HfH\Catalog\Frontend;
+use HfH\Catalog\Repository\Catalogs;
 
 class SettingsPage extends AdminPage
 {
@@ -11,6 +12,7 @@ class SettingsPage extends AdminPage
     const ACTION_UPDATE = 'hfh_catalog_settings_update';
 
     const ERROR_INVALID = 'invalid';
+    const ERROR_MAIN_CATALOG_NOT_FOUND = 'main_catalog_not_found';
 
     public function page_title(): string
     {
@@ -32,10 +34,13 @@ class SettingsPage extends AdminPage
     public function render(): void
     {
         $frontend = Frontend::get_instance();
+        $main_catalog = $frontend->main_catalog();
+        $main_catalog_id = (int) ($this->values['main_catalog_id'] ?? ($main_catalog ? $main_catalog->id : 0));
 
         $errors = [
-            self::ERROR_INVALID => __('Please enter a valid URL base.', 'hfh-catalog'),
-            self::ERROR_DB      => __('Your changes could not be saved.', 'hfh-catalog'),
+            self::ERROR_INVALID                => __('Please enter a valid URL base.', 'hfh-catalog'),
+            self::ERROR_MAIN_CATALOG_NOT_FOUND => __('The selected main catalog no longer exists.', 'hfh-catalog'),
+            self::ERROR_DB                     => __('Your changes could not be saved.', 'hfh-catalog'),
         ];
         $successes = [
             self::ACTION_UPDATE => __('Settings saved.', 'hfh-catalog'),
@@ -62,6 +67,20 @@ class SettingsPage extends AdminPage
                             </p>
                         </td>
                     </tr>
+                    <tr class="form-field">
+                        <th scope="row"><label for="hfh-catalog-main-catalog"><?php esc_html_e('Main catalog', 'hfh-catalog'); ?></label></th>
+                        <td>
+                            <select id="hfh-catalog-main-catalog" name="main_catalog_id" aria-describedby="hfh-catalog-main-catalog-desc">
+                                <option value="0"><?php esc_html_e('— None —', 'hfh-catalog'); ?></option>
+                                <?php foreach (Catalogs::findAll() as $catalog) : ?>
+                                    <option value="<?= esc_attr($catalog->id); ?>" <?php selected((int) $catalog->id, $main_catalog_id); ?>><?= esc_html($catalog->name); ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <p class="description" id="hfh-catalog-main-catalog-desc">
+                                <?php esc_html_e('Old links to /catalog/… redirect to this catalog. Without a main catalog, they redirect to the home page.', 'hfh-catalog'); ?>
+                            </p>
+                        </td>
+                    </tr>
                 </table>
                 <?php submit_button(__('Save Changes', 'hfh-catalog')); ?>
             </form>
@@ -72,11 +91,16 @@ class SettingsPage extends AdminPage
     protected function update_settings(): void
     {
         $this->values['url_base'] = sanitize_title(wp_unslash($_POST['url_base'] ?? ''));
+        $this->values['main_catalog_id'] = absint($_POST['main_catalog_id'] ?? 0);
         $base = $this->values['url_base'];
+        $main_catalog_id = $this->values['main_catalog_id'];
+        $frontend = Frontend::get_instance();
 
         if ($base === '') {
             $this->error = self::ERROR_INVALID;
-        } elseif (!Frontend::get_instance()->update_url_base($base)) {
+        } elseif ($main_catalog_id && !Catalogs::findById($main_catalog_id)) {
+            $this->error = self::ERROR_MAIN_CATALOG_NOT_FOUND;
+        } elseif (!$frontend->update_url_base($base) || !$frontend->update_main_catalog_id($main_catalog_id)) {
             $this->error = self::ERROR_DB;
         }
 

@@ -15,7 +15,8 @@ class Frontend
     const LEGACY_URL_BASE = 'catalog';
     const OPTION_URL_BASE = 'hfh_catalog_url_base';
     const QUERY_VAR_SLUG = 'hfh_catalog_slug';
-    const QUERY_VAR_LEGACY_SLUG = 'hfh_catalog_legacy_slug';
+    const OPTION_MAIN_CATALOG_ID = 'hfh_catalog_main_catalog_id';
+    const QUERY_VAR_LEGACY = 'hfh_catalog_legacy';
     const QUERY_VAR_INDEX = 'hfh_catalog_index';
     const INDEX_ENABLED = false;
     const FILTER_PREFIX = 'hfhcat_';
@@ -73,6 +74,22 @@ class Frontend
         return true;
     }
 
+    public function main_catalog(): ?object
+    {
+        $catalog_id = (int) get_site_option(self::OPTION_MAIN_CATALOG_ID, 0);
+
+        return $catalog_id ? Catalogs::findById($catalog_id) : null;
+    }
+
+    public function update_main_catalog_id(int $catalog_id): bool
+    {
+        if ($catalog_id === (int) get_site_option(self::OPTION_MAIN_CATALOG_ID, 0)) {
+            return true;
+        }
+
+        return update_site_option(self::OPTION_MAIN_CATALOG_ID, $catalog_id);
+    }
+
     public function reset_rewrite_rules(): void
     {
         switch_to_blog(get_main_site_id());
@@ -126,7 +143,7 @@ class Frontend
 
     public function add_query_vars(array $public_query_vars): array
     {
-        $vars = [...$public_query_vars, self::QUERY_VAR_SLUG, self::QUERY_VAR_LEGACY_SLUG];
+        $vars = [...$public_query_vars, self::QUERY_VAR_SLUG, self::QUERY_VAR_LEGACY];
 
         if (self::INDEX_ENABLED) {
             $vars[] = self::QUERY_VAR_INDEX;
@@ -163,22 +180,18 @@ class Frontend
     }
 
     /**
-     * Old /catalog/{slug}/ links go to the catalog under the current URL base.
+     * Old /catalog/{slug}/ links go to the main catalog, or to the home page without one.
      */
     public function redirect_legacy_url(): void
     {
-        $slug = sanitize_title((string) get_query_var(self::QUERY_VAR_LEGACY_SLUG));
-        if ($slug === '') {
+        if (!get_query_var(self::QUERY_VAR_LEGACY)) {
             return;
         }
 
-        $url = $this->catalog_url($slug);
-        $query_string = (string) ($_SERVER['QUERY_STRING'] ?? '');
-        if ($query_string !== '') {
-            $url .= '?' . $query_string;
-        }
+        $main_catalog = $this->main_catalog();
+        $url = $main_catalog ? $this->catalog_url($main_catalog->slug) : get_home_url(get_main_site_id(), '/');
 
-        wp_safe_redirect($url, 301);
+        wp_safe_redirect($url, 302);
         exit;
     }
 
@@ -191,9 +204,9 @@ class Frontend
             return $rules;
         }
 
-        $pattern = '^' . preg_quote(self::LEGACY_URL_BASE, '#') . '/([^/]+)/?$';
+        $pattern = '^' . preg_quote(self::LEGACY_URL_BASE, '#') . '/[^/]+/?$';
 
-        return [$pattern => 'index.php?' . self::QUERY_VAR_LEGACY_SLUG . '=$matches[1]'] + $rules;
+        return [$pattern => 'index.php?' . self::QUERY_VAR_LEGACY . '=1'] + $rules;
     }
 
     public function pre_handle_404(bool $preempt, \WP_Query $query): bool

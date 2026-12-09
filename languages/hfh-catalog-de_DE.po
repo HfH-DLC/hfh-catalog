@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: HfH Catalog 1.0.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hfh-catalog\n"
-"POT-Creation-Date: 2026-10-06T08:56:27+00:00\n"
-"PO-Revision-Date: 2026-10-06 10:58+0200\n"
+"POT-Creation-Date: 2026-12-09T14:56:33+00:00\n"
+"PO-Revision-Date: 2026-12-09 15:57+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: de\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 "X-Domain: hfh-catalog\n"
 
 #. Plugin Name of the plugin
@@ -31,109 +31,109 @@ msgstr "Netzwerkweite Kataloge von Unterseiten mit Filtern."
 msgid "Matthias Nötzli"
 msgstr "Matthias Nötzli"
 
-#: includes/Admin/Menu.php:70 includes/Admin/Menu.php:71
+#: includes/Admin/Menu.php:69 includes/Admin/Menu.php:70
 msgid "All Catalogs"
 msgstr "Alle Kataloge"
 
-#: includes/Admin/Menu.php:162 includes/RestApi.php:123
+#: includes/Admin/Menu.php:158 includes/RestApi.php:123
 msgid "The order could not be saved. Reload the page and try again."
 msgstr ""
 "Die Reihenfolge konnte nicht gespeichert werden. Bitte lade die Seite neu "
 "und versuche es erneut."
 
-#: includes/Admin/Page/AdminPage.php:58
+#: includes/Admin/Page/AdminPage.php:64
 msgid "Sorry, you are not allowed to execute this action."
 msgstr "Sie sind leider nicht berechtigt, diese Aktion auszuführen."
 
-#: includes/Admin/Page/AdminPage.php:92
+#: includes/Admin/Page/AdminPage.php:110
 msgid "Something went wrong."
 msgstr "Es ist ein Fehler aufgetreten."
 
-#: includes/Admin/Page/CatalogPage.php:55
-#: includes/Admin/Page/CatalogPage.php:60
+#: includes/Admin/Page/CatalogPage.php:41
+#: includes/Admin/Page/CatalogPage.php:46
 msgid "Edit Catalog"
 msgstr "Katalog bearbeiten"
 
-#: includes/Admin/Page/CatalogPage.php:94
+#: includes/Admin/Page/CatalogPage.php:95
 msgid "Please enter a valid catalog name or slug."
 msgstr "Bitte geben Sie einen gültigen Katalognamen oder Slug ein."
 
-#: includes/Admin/Page/CatalogPage.php:95
-#: includes/Admin/Page/NewCatalogPage.php:36
+#: includes/Admin/Page/CatalogPage.php:96
+#: includes/Admin/Page/NewCatalogPage.php:35
 msgid "This slug is already in use."
 msgstr "Dieser Slug wird bereits verwendet."
 
-#: includes/Admin/Page/CatalogPage.php:96
+#: includes/Admin/Page/CatalogPage.php:97
 msgid "Please select a valid site."
 msgstr "Bitte wählen Sie eine gültige Seite aus."
 
-#: includes/Admin/Page/CatalogPage.php:97 includes/Admin/Page/FilterPage.php:75
+#: includes/Admin/Page/CatalogPage.php:98 includes/Admin/Page/FilterPage.php:75
 msgid "Please enter a valid filter name."
 msgstr "Biete geben Sie einen gültigen Filternamen ein."
 
-#: includes/Admin/Page/CatalogPage.php:98 includes/Admin/Page/FilterPage.php:76
+#: includes/Admin/Page/CatalogPage.php:99 includes/Admin/Page/FilterPage.php:76
 msgid "A filter with this name already exists."
 msgstr "Ein Filter mit diesem Namen existiert bereits."
 
-#: includes/Admin/Page/CatalogPage.php:99
-#: includes/Admin/Page/CatalogsPage.php:56
-#: includes/Admin/Page/FilterOptionPage.php:47
+#: includes/Admin/Page/CatalogPage.php:100
+#: includes/Admin/Page/CatalogsPage.php:45
+#: includes/Admin/Page/FilterOptionPage.php:46
 #: includes/Admin/Page/FilterPage.php:79
-#: includes/Admin/Page/SettingsPage.php:45 includes/Admin/Page/SitePage.php:45
+#: includes/Admin/Page/SettingsPage.php:43 includes/Admin/Page/SitePage.php:44
 msgid "Your changes could not be saved."
 msgstr "Ihre Änderungen konnten nicht gespeichert werden."
 
-#: includes/Admin/Page/CatalogPage.php:102
+#: includes/Admin/Page/CatalogPage.php:103
 msgid "Catalog updated."
 msgstr "Katalog aktualisiert."
 
-#: includes/Admin/Page/CatalogPage.php:103
+#: includes/Admin/Page/CatalogPage.php:104
 msgid "Site added."
 msgstr "Seite hinzugefügt."
 
-#: includes/Admin/Page/CatalogPage.php:104
+#: includes/Admin/Page/CatalogPage.php:105
 msgid "Site removed."
 msgstr "Seite entfernt."
 
-#: includes/Admin/Page/CatalogPage.php:105
+#: includes/Admin/Page/CatalogPage.php:106
 msgid "Site updated."
 msgstr "Seite aktualisiert."
 
-#: includes/Admin/Page/CatalogPage.php:106
+#: includes/Admin/Page/CatalogPage.php:107
 msgid "Filter added."
 msgstr "Filter hinzugefügt."
 
-#: includes/Admin/Page/CatalogPage.php:107
+#: includes/Admin/Page/CatalogPage.php:108
 msgid "Filter deleted."
 msgstr "Filter entfernt."
 
-#: includes/Admin/Page/CatalogPage.php:114
+#: includes/Admin/Page/CatalogPage.php:115
 #: includes/Admin/Page/FilterPage.php:101
-#: includes/Admin/Page/SettingsPage.php:29
+#: includes/Admin/Page/SettingsPage.php:24
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: includes/Admin/Page/CatalogPage.php:120
-#: includes/Admin/Page/FilterOptionPage.php:68
+#: includes/Admin/Page/CatalogPage.php:121
+#: includes/Admin/Page/FilterOptionPage.php:67
 #: includes/Admin/Page/FilterPage.php:107
-#: includes/Admin/Page/NewCatalogPage.php:49
+#: includes/Admin/Page/NewCatalogPage.php:48
 #: includes/Admin/Table/CatalogsListTable.php:51
 #: includes/Admin/Table/SiteCatalogsListTable.php:31
 msgid "Name"
 msgstr "Name"
 
-#: includes/Admin/Page/CatalogPage.php:124
-#: includes/Admin/Page/NewCatalogPage.php:53
+#: includes/Admin/Page/CatalogPage.php:125
+#: includes/Admin/Page/NewCatalogPage.php:52
 #: includes/Admin/Table/CatalogsListTable.php:52
 #: includes/Admin/Table/SiteCatalogsListTable.php:32
 msgid "Slug"
 msgstr "Slug"
 
-#: includes/Admin/Page/CatalogPage.php:128
+#: includes/Admin/Page/CatalogPage.php:129
 msgid "Public address:"
 msgstr "Öffentliche Adresse:"
 
-#: includes/Admin/Page/CatalogPage.php:130
+#: includes/Admin/Page/CatalogPage.php:131
 msgid ""
 "Changing the slug changes this address, and existing links to it will stop "
 "working."
@@ -141,124 +141,124 @@ msgstr ""
 "Wenn Sie den Slug ändern, ändert sich diese Adresse, und bestehende Links "
 "darauf funktionieren nicht mehr."
 
-#: includes/Admin/Page/CatalogPage.php:135
+#: includes/Admin/Page/CatalogPage.php:136
 msgid "Description"
 msgstr "Beschreibung"
 
-#: includes/Admin/Page/CatalogPage.php:148
+#: includes/Admin/Page/CatalogPage.php:149
 msgid "Shown under the title on the catalog page."
 msgstr "Angezeigt unter dem Titel auf der Katalogseite."
 
-#: includes/Admin/Page/CatalogPage.php:152
-#: includes/Admin/Page/FilterOptionPage.php:72
-#: includes/Admin/Page/FilterPage.php:111 includes/Admin/Page/SitePage.php:92
+#: includes/Admin/Page/CatalogPage.php:153
+#: includes/Admin/Page/FilterOptionPage.php:71
+#: includes/Admin/Page/FilterPage.php:111 includes/Admin/Page/SitePage.php:91
 msgid "Update"
 msgstr "Aktualisieren"
 
-#: includes/Admin/Page/CatalogPage.php:155
+#: includes/Admin/Page/CatalogPage.php:156
 msgid "Sites"
 msgstr "Seiten"
 
-#: includes/Admin/Page/CatalogPage.php:160
+#: includes/Admin/Page/CatalogPage.php:162
 msgid "Site to add"
 msgstr "Hinzuzufügende Website"
 
-#: includes/Admin/Page/CatalogPage.php:162
+#: includes/Admin/Page/CatalogPage.php:164
 msgid "Start typing a site name or URL…"
 msgstr "Geben Sie einen Website-Namen oder eine URL ein…"
 
-#: includes/Admin/Page/CatalogPage.php:168
+#: includes/Admin/Page/CatalogPage.php:172
 msgid "Add site"
 msgstr "Seite hinzufügen"
 
-#: includes/Admin/Page/CatalogPage.php:176
+#: includes/Admin/Page/CatalogPage.php:180
 msgid "No sites in this catalog yet."
 msgstr "Dieser Katalog beinhaltet noch keine Seiten."
 
-#: includes/Admin/Page/CatalogPage.php:179
+#: includes/Admin/Page/CatalogPage.php:183
 msgid "Filters"
 msgstr "Filter"
 
-#: includes/Admin/Page/CatalogPage.php:184
-#: includes/Admin/Page/CatalogPage.php:186
+#: includes/Admin/Page/CatalogPage.php:189
+#: includes/Admin/Page/CatalogPage.php:191
 msgid "New filter name"
 msgstr "Name des neuen Filters"
 
-#: includes/Admin/Page/CatalogPage.php:188
+#: includes/Admin/Page/CatalogPage.php:194
 msgid "Add filter"
 msgstr "Filter hinzufügen"
 
-#: includes/Admin/Page/CatalogPage.php:196
+#: includes/Admin/Page/CatalogPage.php:202
 msgid "No filters yet."
 msgstr "Noch keine Filter vorhanden."
 
-#: includes/Admin/Page/CatalogPage.php:345
-#: includes/Admin/Page/CatalogsPage.php:122
+#: includes/Admin/Page/CatalogPage.php:352
+#: includes/Admin/Page/CatalogsPage.php:111
 #: includes/Admin/Page/FilterPage.php:66 includes/RestApi.php:86
 msgid "Catalog not found."
 msgstr "Katalog nicht gefunden."
 
-#: includes/Admin/Page/CatalogsPage.php:33
-#: includes/Admin/Page/CatalogsPage.php:38 includes/Admin/SiteCatalogs.php:41
+#: includes/Admin/Page/CatalogsPage.php:22
+#: includes/Admin/Page/CatalogsPage.php:27 includes/Admin/SiteCatalogs.php:41
 #: includes/Admin/SiteCatalogs.php:42 includes/Admin/SiteCatalogs.php:55
-#: includes/Frontend.php:169 templates/catalog.php:35 templates/catalogs.php:12
+#: includes/Frontend.php:230 templates/catalog.php:35 templates/catalogs.php:12
 msgid "Catalogs"
 msgstr "Kataloge"
 
-#: includes/Admin/Page/CatalogsPage.php:59
+#: includes/Admin/Page/CatalogsPage.php:48
 msgid "Catalog created."
 msgstr "Katalog erstellt."
 
-#: includes/Admin/Page/CatalogsPage.php:60
+#: includes/Admin/Page/CatalogsPage.php:49
 msgid "Catalog deleted."
 msgstr "Katalog entfernt."
 
-#: includes/Admin/Page/CatalogsPage.php:61
+#: includes/Admin/Page/CatalogsPage.php:50
 msgid "Catalog index updated."
 msgstr "Katalogindex aktualisiert."
 
-#: includes/Admin/Page/CatalogsPage.php:66
-#: includes/Admin/Page/NewCatalogPage.php:24
+#: includes/Admin/Page/CatalogsPage.php:55
+#: includes/Admin/Page/NewCatalogPage.php:23
 msgid "Add New"
 msgstr "Neuer Katalog"
 
-#: includes/Admin/Page/CatalogsPage.php:72 templates/catalogs.php:24
+#: includes/Admin/Page/CatalogsPage.php:61 templates/catalogs.php:24
 msgid "No catalogs yet."
 msgstr "Noch keine Kataloge vorhanden."
 
-#: includes/Admin/Page/FilterOptionPage.php:23
-#: includes/Admin/Page/FilterOptionPage.php:28
+#: includes/Admin/Page/FilterOptionPage.php:22
+#: includes/Admin/Page/FilterOptionPage.php:27
 msgid "Edit Option"
 msgstr "Option bearbeiten"
 
-#: includes/Admin/Page/FilterOptionPage.php:41
-#: includes/Admin/Page/FilterPage.php:212
+#: includes/Admin/Page/FilterOptionPage.php:40
+#: includes/Admin/Page/FilterPage.php:214
 msgid "Filter not found."
 msgstr "Filter nicht gefunden."
 
-#: includes/Admin/Page/FilterOptionPage.php:45
+#: includes/Admin/Page/FilterOptionPage.php:44
 #: includes/Admin/Page/FilterPage.php:77
 msgid "Please enter a valid option."
 msgstr "Bitte geben Sie eine gültige Option ein."
 
-#: includes/Admin/Page/FilterOptionPage.php:46
+#: includes/Admin/Page/FilterOptionPage.php:45
 #: includes/Admin/Page/FilterPage.php:78
 msgid "This option already exists for this filter."
 msgstr "Diese Option existiert bereits in diesem Filter."
 
 #. translators: %s: filter name
 #. translators: %s: catalog name
-#: includes/Admin/Page/FilterOptionPage.php:56
-#: includes/Admin/Page/FilterPage.php:94 includes/Admin/Page/SitePage.php:54
+#: includes/Admin/Page/FilterOptionPage.php:55
+#: includes/Admin/Page/FilterPage.php:94 includes/Admin/Page/SitePage.php:53
 #, php-format
 msgid "← Back to %s"
 msgstr "← Zurück zu to %s"
 
-#: includes/Admin/Page/FilterOptionPage.php:106
+#: includes/Admin/Page/FilterOptionPage.php:105
 msgid "Option not found."
 msgstr "Option nicht gefunden."
 
-#: includes/Admin/Page/FilterPage.php:43 includes/Admin/Page/FilterPage.php:48
+#: includes/Admin/Page/FilterPage.php:32 includes/Admin/Page/FilterPage.php:37
 msgid "Edit Filter"
 msgstr "Filter bearbeiten"
 
@@ -283,60 +283,64 @@ msgstr "Option entfernt."
 msgid "Options"
 msgstr "Optionen"
 
-#: includes/Admin/Page/FilterPage.php:119
-#: includes/Admin/Page/FilterPage.php:121
+#: includes/Admin/Page/FilterPage.php:120
+#: includes/Admin/Page/FilterPage.php:122
 msgid "New option name"
 msgstr "Name der neuen Option"
 
-#: includes/Admin/Page/FilterPage.php:123
+#: includes/Admin/Page/FilterPage.php:125
 msgid "Add option"
 msgstr "Option hinzufügen"
 
-#: includes/Admin/Page/FilterPage.php:130 includes/Admin/Page/SitePage.php:75
+#: includes/Admin/Page/FilterPage.php:132 includes/Admin/Page/SitePage.php:74
 msgid "No options yet."
 msgstr "Noch keine Optionen vorhanden."
 
-#: includes/Admin/Page/NewCatalogPage.php:19
+#: includes/Admin/Page/NewCatalogPage.php:18
 msgid "Add New Catalog"
 msgstr "Neuen Katalog hinzufügen"
 
-#: includes/Admin/Page/NewCatalogPage.php:35
+#: includes/Admin/Page/NewCatalogPage.php:34
 msgid "Please enter a valid name or slug."
 msgstr "Bitte geben Sie einen gültigen Namen oder Slug ein."
 
-#: includes/Admin/Page/NewCatalogPage.php:37
+#: includes/Admin/Page/NewCatalogPage.php:36
 msgid "The catalog could not be saved."
 msgstr "Der Katalog konnte nicht gespeichert werden."
 
-#: includes/Admin/Page/NewCatalogPage.php:43
+#: includes/Admin/Page/NewCatalogPage.php:42
 msgid "Required fields are marked"
 msgstr "Pflichtfelder sind markiert"
 
-#: includes/Admin/Page/NewCatalogPage.php:56
+#: includes/Admin/Page/NewCatalogPage.php:55
 msgid "Leave empty to generate it from the name."
 msgstr "Leer lassen, um ihn aus dem Namen zu erzeugen."
 
-#: includes/Admin/Page/NewCatalogPage.php:60
+#: includes/Admin/Page/NewCatalogPage.php:59
 msgid "Add catalog"
 msgstr "Katalog hinzufügen"
 
-#: includes/Admin/Page/SettingsPage.php:24
+#: includes/Admin/Page/SettingsPage.php:19
 msgid "Catalog Settings"
 msgstr "Katalogeinstellungen"
 
-#: includes/Admin/Page/SettingsPage.php:44
+#: includes/Admin/Page/SettingsPage.php:41
 msgid "Please enter a valid URL base."
 msgstr "Bitte geben Sie eine gültige URL-Basis ein."
 
-#: includes/Admin/Page/SettingsPage.php:48
+#: includes/Admin/Page/SettingsPage.php:42
+msgid "The selected main catalog no longer exists."
+msgstr "Der ausgewählte Hauptkatalog existiert nicht mehr."
+
+#: includes/Admin/Page/SettingsPage.php:46
 msgid "Settings saved."
 msgstr "Einstellungen gespeichert."
 
-#: includes/Admin/Page/SettingsPage.php:60
+#: includes/Admin/Page/SettingsPage.php:58
 msgid "URL base"
 msgstr "URL-Basis"
 
-#: includes/Admin/Page/SettingsPage.php:64
+#: includes/Admin/Page/SettingsPage.php:63
 msgid "Catalog index:"
 msgstr "Katalogindex:"
 
@@ -349,18 +353,34 @@ msgstr ""
 "Links darauf funktionieren nicht mehr."
 
 #: includes/Admin/Page/SettingsPage.php:71
+msgid "Main catalog"
+msgstr "Hauptkatalog"
+
+#: includes/Admin/Page/SettingsPage.php:74
+msgid "— None —"
+msgstr "— Keinen —"
+
+#: includes/Admin/Page/SettingsPage.php:80
+msgid ""
+"Old links to /catalog/… redirect to this catalog. Without a main catalog, "
+"they redirect to the home page."
+msgstr ""
+"Alte Links auf /catalog/… werden auf diesen Katalog weitergeleitet. Ohne "
+"einen Hauptkatalog werden sie auf die Home Seite weitergeleitet."
+
+#: includes/Admin/Page/SettingsPage.php:85
 msgid "Save Changes"
 msgstr "Änderungen speichern"
 
-#: includes/Admin/Page/SitePage.php:23 includes/Admin/Page/SitePage.php:28
+#: includes/Admin/Page/SitePage.php:22 includes/Admin/Page/SitePage.php:27
 msgid "Edit Site"
 msgstr "Seite bearbeiten"
 
-#: includes/Admin/Page/SitePage.php:62
+#: includes/Admin/Page/SitePage.php:61
 msgid "This catalog has no filters yet."
 msgstr "Dieser Katalog hat noch keine Filter."
 
-#: includes/Admin/Page/SitePage.php:125
+#: includes/Admin/Page/SitePage.php:124
 msgid "Site not found in this catalog."
 msgstr "Seite nicht in diesem Katalog gefunden."
 
@@ -376,7 +396,7 @@ msgstr "Im Katalogindex"
 #: includes/Admin/Table/FilterOptionsListTable.php:67
 #: includes/Admin/Table/FiltersListTable.php:72
 #: includes/Admin/Table/SiteCatalogsListTable.php:58
-#: includes/Admin/Table/SitesListTable.php:85 templates/catalog.php:130
+#: includes/Admin/Table/SitesListTable.php:85 templates/catalog.php:141
 msgid "Edit"
 msgstr "Bearbeiten"
 
@@ -534,18 +554,18 @@ msgid "Not shown on the public catalog page."
 msgstr "Wird nicht auf der öffentlichen Katalogseite angezeigt."
 
 #. translators: %s: number of books
-#: includes/Frontend.php:310
+#: includes/Frontend.php:371
 #, php-format
 msgid "%s book"
 msgid_plural "%s books"
 msgstr[0] "%s Buch"
 msgstr[1] "%s Bücher"
 
-#: includes/Frontend.php:314 templates/results.php:36
+#: includes/Frontend.php:375 templates/results.php:36
 msgid "No books match your selection."
 msgstr "Für Ihre Auswahl wurden keine Bücher gefunden."
 
-#: includes/Frontend.php:315 templates/results.php:38
+#: includes/Frontend.php:376 templates/results.php:38
 msgid "This catalog has no books yet."
 msgstr "Dieser Katalog beinhaltet noch keine Bücher."
 
@@ -565,21 +585,28 @@ msgstr "Katalogauswahl"
 msgid "Skip to books"
 msgstr "Zu den Büchern springen"
 
-#: templates/catalog.php:74
+#: templates/catalog.php:84
 msgid "Filter by"
 msgstr "Filtern nach"
 
-#: templates/catalog.php:107
+#: templates/catalog.php:118
 msgid "Apply filters"
 msgstr "Filter anwenden"
 
-#: templates/catalog.php:109
+#: templates/catalog.php:120
 msgid "Reset"
 msgstr "Zurücksetzen"
 
-#: templates/catalog.php:117
+#: templates/catalog.php:128
 msgid "Books"
 msgstr "Bücher"
+
+#~ msgid ""
+#~ "Old links to /catalog/… redirect to this catalog. Without a main catalog, "
+#~ "they show “Page not found”."
+#~ msgstr ""
+#~ "Alte Links auf /catalog/… werden auf diesen Katalog weitergeleitet. Wenn "
+#~ "es keinen Hauptkatalog gibt, wird die Seite nicht gefunden."
 
 #~ msgid "Catalog:"
 #~ msgstr "Katalog:"
