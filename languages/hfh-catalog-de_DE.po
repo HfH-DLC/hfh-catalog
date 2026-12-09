@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv2.
 msgid ""
 msgstr ""
-"Project-Id-Version: HfH Catalog 1.0.8\n"
+"Project-Id-Version: HfH Catalog 1.0.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hfh-catalog\n"
 "POT-Creation-Date: 2026-12-09T14:56:33+00:00\n"
 "PO-Revision-Date: 2026-12-09 15:57+0100\n"
